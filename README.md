@@ -15,14 +15,14 @@ living *inside* the sidebar rather than in a separate docked panel.
 
 ---
 
-> **个人 fork 说明**
+> **Personal fork**
 >
-> 本仓库是 [TooMuhtsh/tabby-better-sidebar](https://github.com/TooMuhtsh/tabby-better-sidebar) 的个人 fork，由 [Hao-World](https://github.com/Hao-World) 维护，**仅供个人使用**，不是上游官方版本。
+> This repository is a personal fork of [TooMuhtsh/tabby-better-sidebar](https://github.com/TooMuhtsh/tabby-better-sidebar), maintained by [Hao-World](https://github.com/Hao-World). It is **intended for personal use** and is not an official upstream release.
 >
-> - 目前**还没有开始开发新功能**，功能与上游保持一致；后续的个人修改会记录在这里。
-> - 包名已改为 `tabby-better-sidebar-mod`，尚未发布到 npm，请按下方 Installation 中的本地安装方式使用。
-> - **不要与原版 `tabby-better-sidebar` 同时启用**，两者会产生重复的侧边栏和命令注册。
-> - 保留上游 MIT 许可证和 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
+> - **No new features have been developed yet**; functionality is identical to upstream. Personal changes will be documented here as they land.
+> - The package is published to npm as `tabby-better-sidebar-mod`. Install it from Tabby's **Settings → Plugins**, or follow the local installation steps below.
+> - **Do not enable it alongside the original `tabby-better-sidebar`**, as both register the same sidebar and commands.
+> - The upstream MIT license and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) are retained.
 
 ---
 
@@ -198,9 +198,13 @@ settings tab. Any other locale falls back to English.
 
 ## 📦 Installation
 
-本 fork 尚未发布到 npm，需要本地构建后安装。**Requires Tabby 1.0.231 or newer**（上游在 Tabby 1.0.238 上开发测试）。
+**Requires Tabby 1.0.231 or newer** (developed and tested against Tabby 1.0.238).
 
-1. 构建：
+The easiest way: open **Settings → Plugins** in Tabby, search for `better-sidebar-mod`, install it, then restart Tabby completely.
+
+Alternatively, build and install it locally:
+
+1. Build:
 
 ```bash
 git clone https://github.com/Hao-World/tabby-better-sidebar-mod
@@ -209,7 +213,7 @@ npm install
 npm run build
 ```
 
-2. 完全退出 Tabby。如果装过原版，先在插件目录卸载：
+2. Quit Tabby completely. If the original plugin is installed, remove it from the plugin directory first:
 
 ```bash
 cd "$HOME/Library/Application Support/tabby/plugins"   # macOS
@@ -219,15 +223,15 @@ cd "$HOME/Library/Application Support/tabby/plugins"   # macOS
 npm uninstall tabby-better-sidebar
 ```
 
-3. 把本地目录安装为插件：
+3. Install the local folder as a plugin:
 
 ```bash
 npm install /path/to/tabby-better-sidebar-mod
 ```
 
-`npm install` 会建立指向源码目录的链接，之后改完代码执行 `npm run build` 并重启 Tabby 即可，无需重复安装。
+`npm install` links the source directory, so after rebuilding with `npm run build` you only need to restart Tabby; no reinstall is required.
 
-4. 完全重启 Tabby（仅重载窗口不够）。
+4. Restart Tabby completely (reloading the window is not enough).
 
 ## ⚙️ Configuration
 
