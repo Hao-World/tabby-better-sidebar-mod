@@ -1,6 +1,6 @@
 <div align="center">
 
-# 📁 tabby-better-sidebar
+# 📁 tabby-better-sidebar-mod
 
 **Enhanced connection sidebar for [Tabby](https://tabby.sh)** — pinned
 favourites, live connection status, drag & drop, and a contextual SFTP browser
@@ -8,10 +8,21 @@ living *inside* the sidebar rather than in a separate docked panel.
 
 **English** · [Français](README.fr.md)
 
-[![License: MIT](https://img.shields.io/github/license/TooMuhtsh/tabby-better-sidebar?color=0d9488)](LICENSE)
+[![License: MIT](https://img.shields.io/github/license/Hao-World/tabby-better-sidebar-mod?color=0d9488)](LICENSE)
 [![Part of Better Tabby](https://img.shields.io/badge/part%20of-Better%20Tabby-0d9488)](#-better-tabby-the-plugin-family)
 
 </div>
+
+---
+
+> **个人 fork 说明**
+>
+> 本仓库是 [TooMuhtsh/tabby-better-sidebar](https://github.com/TooMuhtsh/tabby-better-sidebar) 的个人 fork，由 [Hao-World](https://github.com/Hao-World) 维护，**仅供个人使用**，不是上游官方版本。
+>
+> - 目前**还没有开始开发新功能**，功能与上游保持一致；后续的个人修改会记录在这里。
+> - 包名已改为 `tabby-better-sidebar-mod`，尚未发布到 npm，请按下方 Installation 中的本地安装方式使用。
+> - **不要与原版 `tabby-better-sidebar` 同时启用**，两者会产生重复的侧边栏和命令注册。
+> - 保留上游 MIT 许可证和 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
 
 ---
 
@@ -34,7 +45,7 @@ plugins that happen to share one settings tab instead of scattering several:
 
 | | Plugin | Adds |
 |---|---|---|
-| 📁 | **tabby-better-sidebar** *(this repo)* | Pinned favourites, live connection status, drag & drop, workspaces, contextual SFTP browser |
+| 📁 | **tabby-better-sidebar-mod** *(this fork)* | Pinned favourites, live connection status, drag & drop, workspaces, contextual SFTP browser |
 | 🔐 | **[tabby-better-vault](https://github.com/TooMuhtsh/tabby-better-vault)** | Automatic vault unlock via your OS keychain |
 
 **Neither plugin requires the other.** Install just this one and it behaves
@@ -187,24 +198,36 @@ settings tab. Any other locale falls back to English.
 
 ## 📦 Installation
 
-**Requires Tabby 1.0.231 or newer.** Developed and tested against **Tabby
-1.0.238**, the current stable release.
+本 fork 尚未发布到 npm，需要本地构建后安装。**Requires Tabby 1.0.231 or newer**（上游在 Tabby 1.0.238 上开发测试）。
 
-In Tabby, open **Settings → Plugins**, search for `better-sidebar` and install
-it, then restart Tabby completely.
-
-<details>
-<summary>With npm directly</summary>
+1. 构建：
 
 ```bash
-# In Tabby's plugin directory: %APPDATA%\tabby\plugins on Windows,
-# ~/.config/tabby/plugins on macOS/Linux
-npm install tabby-better-sidebar
+git clone https://github.com/Hao-World/tabby-better-sidebar-mod
+cd tabby-better-sidebar-mod
+npm install
+npm run build
 ```
 
-Then restart Tabby completely.
+2. 完全退出 Tabby。如果装过原版，先在插件目录卸载：
 
-</details>
+```bash
+cd "$HOME/Library/Application Support/tabby/plugins"   # macOS
+# Linux: ~/.config/tabby/plugins
+# Windows: %APPDATA%\tabby\plugins
+
+npm uninstall tabby-better-sidebar
+```
+
+3. 把本地目录安装为插件：
+
+```bash
+npm install /path/to/tabby-better-sidebar-mod
+```
+
+`npm install` 会建立指向源码目录的链接，之后改完代码执行 `npm run build` 并重启 Tabby 即可，无需重复安装。
+
+4. 完全重启 Tabby（仅重载窗口不够）。
 
 ## ⚙️ Configuration
 
@@ -292,8 +315,8 @@ deletes them.
 ## 🛠️ Development
 
 ```bash
-git clone https://github.com/TooMuhtsh/tabby-better-sidebar
-cd tabby-better-sidebar
+git clone https://github.com/Hao-World/tabby-better-sidebar-mod
+cd tabby-better-sidebar-mod
 npm install --ignore-scripts   # avoids postinstall steps that build native code needlessly here
 npm run watch
 ```
@@ -302,7 +325,7 @@ Then, with Tabby closed, link the folder into Tabby's plugin directory. Do not
 use the `TABBY_PLUGINS` environment variable — it is broken on Windows:
 
 ```powershell
-New-Item -ItemType Junction -Path "$env:APPDATA\tabby\plugins\node_modules\tabby-better-sidebar" -Target "<path-to-this-folder>"
+New-Item -ItemType Junction -Path "$env:APPDATA\tabby\plugins\node_modules\tabby-better-sidebar-mod" -Target "<path-to-this-folder>"
 ```
 
 Restart Tabby completely after any rebuild — reloading the window is not enough,
