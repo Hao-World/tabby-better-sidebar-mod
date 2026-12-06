@@ -1,5 +1,5 @@
 {
-  "name": "tabby-better-sidebar-plus",
+  "name": "tabby-better-sidebar-mod",
   "version": "1.0.11",
   "description": "Enhanced connection sidebar for Tabby: a contextual SFTP browser inside the sidebar itself, pinned favorites, live connection status, active sessions, workspaces, SSH tunnels, drag & drop (including dragging remote files out to the OS), a transfer manager, and a custom icon picker.",
   "keywords": [
@@ -37,11 +37,11 @@
   "typings": "dist/src/index.d.ts",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Hao-World/tabby-better-sidebar-plus.git"
+    "url": "https://github.com/Hao-World/tabby-better-sidebar-mod.git"
   },
-  "homepage": "https://github.com/Hao-World/tabby-better-sidebar-plus#readme",
+  "homepage": "https://github.com/Hao-World/tabby-better-sidebar-mod#readme",
   "bugs": {
-    "url": "https://github.com/Hao-World/tabby-better-sidebar-plus/issues"
+    "url": "https://github.com/Hao-World/tabby-better-sidebar-mod/issues"
   },
   "scripts": {
     "build": "webpack --progress --color",
