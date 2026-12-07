@@ -1,6 +1,6 @@
 {
   "name": "tabby-better-sidebar-mod",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Enhanced connection sidebar for Tabby with a folder-grouped, color-coded tab bar (Chrome/Termius-inspired), plus SFTP browser, pinned favorites, live status, workspaces, SSH tunnels and more.",
   "keywords": [
     "tabby-plugin",
@@ -60,7 +60,7 @@
     "THIRD-PARTY-NOTICES.md",
     "CHANGELOG.md"
   ],
-  "author": "TooMuhtsh",
+  "author": "HaoWorld",
   "license": "MIT",
   "devDependencies": {
     "@angular/animations": "^15.0.0",
