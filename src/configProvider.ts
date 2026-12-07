@@ -256,6 +256,7 @@ export class SidebarPlusConfigProvider extends ConfigProvider {
             showSftp: true,
             showTransfers: true,
             showWorkspaces: true,
+            // Tab 功能默认开启，关闭后恢复原生标签栏并保留已打开的会话。
             // 顶部/底部标签栏按侧边栏文件夹分组：每个文件夹一个彩色标题，
             // 组内标签可以展开/收起。左侧/右侧纵向标签栏保持 Tabby 原生样式。
             groupTabsByFolder: true,

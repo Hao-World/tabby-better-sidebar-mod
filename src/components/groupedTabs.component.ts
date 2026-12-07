@@ -77,15 +77,16 @@ export class SidebarPlusGroupedTabsComponent implements OnInit, OnDestroy {
 
     private subscriptions = new Subscription()
     private tabGroupIds = new WeakMap<BaseTabComponent, string>()
-    private tabStates = new WeakMap<BaseTabComponent, TabRuntimeState>()
-    private trackedTabs = new Set<BaseTabComponent>()
+    private tabStates = new Map<BaseTabComponent, TabRuntimeState>()
     private groupMeta = new Map<string, PartialProfileGroup<ProfileGroup>>()
     private groupOrder = new Map<string, number>()
     private groupOrderOverride: string[] = []
     private collapsedIds = new Set<string>()
     private refreshQueued = false
     private refreshToken = 0
+    private destroyed = false
     private tooltipTimer: number|null = null
+    private scrollFrame: number|null = null
     private dragging = false
     private groupDragClickBlockedUntil = 0
     private contextMenuProviders: TabContextMenuItemProvider[]
@@ -112,19 +113,25 @@ export class SidebarPlusGroupedTabsComponent implements OnInit, OnDestroy {
                 this.expandGroupOf(tab)
             }
             this.cdr.markForCheck()
-            requestAnimationFrame(() => this.scrollActiveTabIntoView())
+            this.scheduleActiveTabScroll()
         }))
         this.subscriptions.add(this.config.changed$.subscribe(() => this.scheduleRefresh()))
         this.scheduleRefresh()
     }
 
     ngOnDestroy (): void {
+        this.destroyed = true
+        this.refreshToken++
         this.subscriptions.unsubscribe()
         this.hideTooltip()
-        for (const tab of this.trackedTabs) {
-            this.tabStates.get(tab)?.subscriptions.unsubscribe()
+        if (this.scrollFrame !== null) {
+            window.cancelAnimationFrame(this.scrollFrame)
+            this.scrollFrame = null
         }
-        this.trackedTabs.clear()
+        for (const state of this.tabStates.values()) {
+            state.subscriptions.unsubscribe()
+        }
+        this.tabStates.clear()
     }
 
     toggleGroup (group: GroupedTabsView, event: MouseEvent): void {
@@ -163,14 +170,19 @@ export class SidebarPlusGroupedTabsComponent implements OnInit, OnDestroy {
         try {
             // 使用点击时的快照，逐个保留会话关闭确认；取消后停止关闭后续标签。
             for (const tab of [...group.tabs]) {
+                if (this.destroyed) {
+                    break
+                }
                 await this.app.closeTab(tab, true, true)
-                if (this.app.tabs.includes(tab)) {
+                if (this.destroyed || this.app.tabs.includes(tab)) {
                     break
                 }
             }
         } finally {
             this.closingGroupIds.delete(group.id)
-            this.cdr.markForCheck()
+            if (!this.destroyed) {
+                this.cdr.markForCheck()
+            }
         }
     }
 
@@ -240,15 +252,18 @@ export class SidebarPlusGroupedTabsComponent implements OnInit, OnDestroy {
         this.saveCollapsed()
     }
 
-    tabState (tab: BaseTabComponent): TabRuntimeState {
-        return this.tabStates.get(tab) ?? { progress: null, activity: false, subscriptions: new Subscription() }
+    tabState (tab: BaseTabComponent): TabRuntimeState|undefined {
+        return this.tabStates.get(tab)
     }
 
-    onTabContextMenu (event: MouseEvent, tab: BaseTabComponent): Promise<void> {
+    async onTabContextMenu (event: MouseEvent, tab: BaseTabComponent): Promise<void> {
         this.hideTooltip()
         event.preventDefault()
         event.stopPropagation()
-        return this.buildContextMenu(tab).then(items => this.platform.popupContextMenu(items, event))
+        const items = await this.buildContextMenu(tab)
+        if (!this.destroyed) {
+            await this.platform.popupContextMenu(items, event)
+        }
     }
 
     onTabMouseUp (event: MouseEvent, tab: BaseTabComponent): void {
@@ -316,7 +331,9 @@ export class SidebarPlusGroupedTabsComponent implements OnInit, OnDestroy {
         }
         if (this.tooltipTab) {
             this.tooltipTab = null
-            this.cdr.markForCheck()
+            if (!this.destroyed) {
+                this.cdr.markForCheck()
+            }
         }
     }
 
@@ -355,19 +372,7 @@ export class SidebarPlusGroupedTabsComponent implements OnInit, OnDestroy {
         for (const group of this.groups) {
             order.push(...(group.id === targetGroupId ? targetTabs : group.tabs.filter(candidate => candidate !== tab)))
         }
-        // 未分组/未知标签理论上都在 groups 里；保底避免漏掉任何标签。
-        for (const candidate of this.app.tabs) {
-            if (!order.includes(candidate)) {
-                order.push(candidate)
-            }
-        }
-
-        for (let index = 0; index < order.length; index++) {
-            if (this.app.tabs[index] !== order[index]) {
-                this.app.moveTabToIndex(order[index], index)
-            }
-        }
-        void this.refresh()
+        this.applyTabOrder(order)
     }
 
     onTabKeyDown (event: KeyboardEvent, group: GroupedTabsView, tab: BaseTabComponent): void {
@@ -438,7 +443,7 @@ export class SidebarPlusGroupedTabsComponent implements OnInit, OnDestroy {
     }
 
     private scheduleRefresh (): void {
-        if (this.refreshQueued) {
+        if (this.destroyed || this.refreshQueued) {
             return
         }
         this.refreshQueued = true
@@ -449,12 +454,17 @@ export class SidebarPlusGroupedTabsComponent implements OnInit, OnDestroy {
     }
 
     private async refresh (): Promise<void> {
+        if (this.destroyed) {
+            return
+        }
         const token = ++this.refreshToken
         let meta: PartialProfileGroup<ProfileGroup>[]
         try {
             meta = await this.profilesService.getProfileGroups({ includeNonUserGroup: true })
         } catch (error) {
-            console.error('[tabby-better-sidebar] Could not read profile groups for the tab bar:', error)
+            if (!this.destroyed) {
+                console.error('[tabby-better-sidebar] Could not read profile groups for the tab bar:', error)
+            }
             return
         }
         // 两组刷新重叠时（例如切换 workspace 同时 config 又保存），只提交最新一次。
@@ -465,7 +475,7 @@ export class SidebarPlusGroupedTabsComponent implements OnInit, OnDestroy {
         this.groupOrder = new Map(meta.map((group, index) => [group.id, index]))
 
         const activeTab = this.app.activeTab
-        const revealActiveTab = activeTab && !this.trackedTabs.has(activeTab)
+        const revealActiveTab = activeTab && !this.tabStates.has(activeTab)
         const tabsByGroup = new Map<string, BaseTabComponent[]>()
         for (const tab of this.app.tabs) {
             const groupId = this.groupIdFor(tab)
@@ -479,13 +489,13 @@ export class SidebarPlusGroupedTabsComponent implements OnInit, OnDestroy {
         const groups: GroupedTabsView[] = []
         for (const [id, tabs] of tabsByGroup) {
             const group = this.groupMeta.get(id)
-            const color = id === UNGROUPED_ID ? null : (group?.color ?? null)
+            const color = id === UNGROUPED_ID ? '#8a8d91' : (group?.color ?? null)
             groups.push({
                 id,
                 name: group?.name ?? (id === UNGROUPED_ID ? 'Ungrouped' : id),
                 color,
                 foreground: null,
-                collapsed: id !== UNGROUPED_ID && this.collapsedIds.has(id),
+                collapsed: this.collapsedIds.has(id),
                 tabs,
             })
         }
@@ -525,7 +535,7 @@ export class SidebarPlusGroupedTabsComponent implements OnInit, OnDestroy {
         // 新标签选中事件可能早于分组刷新，归属确定后补做展开。
         if (revealActiveTab) {
             this.expandGroupOf(activeTab)
-            requestAnimationFrame(() => this.scrollActiveTabIntoView())
+            this.scheduleActiveTabScroll()
         }
         this.cdr.markForCheck()
     }
@@ -569,7 +579,7 @@ export class SidebarPlusGroupedTabsComponent implements OnInit, OnDestroy {
 
     /** 每个标签的进度、活动点和标题变化只订阅一次，避免模板 async 反复重订阅。 */
     private ensureTabState (tab: BaseTabComponent): void {
-        if (this.trackedTabs.has(tab)) {
+        if (this.tabStates.has(tab)) {
             return
         }
         const state: TabRuntimeState = {
@@ -587,16 +597,15 @@ export class SidebarPlusGroupedTabsComponent implements OnInit, OnDestroy {
         }))
         state.subscriptions.add(tab.titleChange$.subscribe(() => this.cdr.markForCheck()))
         this.tabStates.set(tab, state)
-        this.trackedTabs.add(tab)
     }
 
     private pruneTabStates (current: Set<BaseTabComponent>): void {
-        for (const tab of this.trackedTabs) {
+        for (const [tab, state] of this.tabStates) {
             if (current.has(tab)) {
                 continue
             }
-            this.tabStates.get(tab)?.subscriptions.unsubscribe()
-            this.trackedTabs.delete(tab)
+            state.subscriptions.unsubscribe()
+            this.tabStates.delete(tab)
         }
     }
 
@@ -640,7 +649,7 @@ export class SidebarPlusGroupedTabsComponent implements OnInit, OnDestroy {
         order.splice(boundedIndex, 0, groupId)
         this.groupOrderOverride = order
         this.saveGroupOrder()
-        void this.refresh()
+        this.scheduleRefresh()
     }
 
     private moveGroupBy (groupId: string, offset: number): void {
@@ -664,6 +673,11 @@ export class SidebarPlusGroupedTabsComponent implements OnInit, OnDestroy {
         for (const entry of this.groups) {
             order.push(...(entry.id === group.id ? tabs : entry.tabs))
         }
+        this.applyTabOrder(order)
+    }
+
+    /** 鼠标拖动与键盘排序共用同一条提交路径。 */
+    private applyTabOrder (order: BaseTabComponent[]): void {
         for (const candidate of this.app.tabs) {
             if (!order.includes(candidate)) {
                 order.push(candidate)
@@ -674,7 +688,20 @@ export class SidebarPlusGroupedTabsComponent implements OnInit, OnDestroy {
                 this.app.moveTabToIndex(order[target], target)
             }
         }
-        void this.refresh()
+        this.scheduleRefresh()
+    }
+
+    private scheduleActiveTabScroll (): void {
+        if (this.destroyed) {
+            return
+        }
+        if (this.scrollFrame !== null) {
+            window.cancelAnimationFrame(this.scrollFrame)
+        }
+        this.scrollFrame = window.requestAnimationFrame(() => {
+            this.scrollFrame = null
+            this.scrollActiveTabIntoView()
+        })
     }
 
     private scrollActiveTabIntoView (): void {

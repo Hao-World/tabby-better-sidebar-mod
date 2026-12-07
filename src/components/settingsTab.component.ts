@@ -142,9 +142,9 @@ export class SidebarPlusSettingsTabComponent {
     get lblHideImportedSsh (): string { return this.i18n.t('Hide the .ssh/config folder') }
     get lblHideImportedSshHint (): string { return this.i18n.t('Those servers stay in the recent profiles, the active sessions and Pinned.') }
     get lblHideImportedSshDesc (): string { return this.i18n.t('The folder Tabby imports from ~/.ssh/config, in the tree and the search.') }
-    get lblGroupTabs (): string { return this.i18n.t('Group tabs by folder') }
+    get lblGroupTabs (): string { return this.i18n.t('Enable the plugin tab bar') }
     get lblGroupTabsHint (): string { return this.i18n.t('Applies when tabs are at the top or bottom.') }
-    get lblGroupTabsDesc (): string { return this.i18n.t('One collapsible, colored header per sidebar folder.') }
+    get lblGroupTabsDesc (): string { return this.i18n.t('Enabled by default; turn off to restore the native Tabby tab bar.') }
     get lblCrossGroupDrag (): string { return this.i18n.t('Allow dragging tabs between groups') }
     get lblCrossGroupDragHint (): string { return this.i18n.t('Off keeps a tab inside its own group.') }
     get lblCrossGroupDragDesc (): string { return this.i18n.t('On: dropping a tab on another group changes its folder attribution.') }
@@ -526,7 +526,7 @@ export class SidebarPlusSettingsTabComponent {
         return this.config.store.sidebarPlus?.groupTabsByFolder ?? true
     }
 
-    /** The mount service reconciles the tab bar on `config.changed$`. */
+    /** 保存后由 Tab 管理服务即时挂载或卸载标签栏。 */
     async setGroupTabsByFolder (value: boolean): Promise<void> {
         this.config.store.sidebarPlus.groupTabsByFolder = value
         await this.config.save()

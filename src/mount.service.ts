@@ -2,16 +2,13 @@ import './hostChrome.scss'
 import { ApplicationRef, ComponentRef, EnvironmentInjector, Injectable, createComponent } from '@angular/core'
 import { AppService, ConfigService, NotificationsService } from 'tabby-core'
 import { SidebarPlusTreeComponent } from './components/sidebarTree.component'
-import { SidebarPlusGroupedTabsComponent } from './components/groupedTabs.component'
 import { SidebarPlusSftpDockComponent } from './components/sftpDock.component'
+import { SidebarPlusGroupedTabsService } from './groupedTabs.service'
 import { checkHost, hostSupports } from './hostCompat'
 import { SidebarPlusI18nService } from './i18n'
 import { SidebarPlusSftpPanelCacheService } from './sftpPanelCache.service'
 import { SidebarPlusSftpViewService } from './sftpView.service'
 import { SidebarPlusVisibilityService } from './visibility.service'
-
-/** Set on `body` while the grouped tab bar stands in for Tabby's own. */
-const GROUPED_TABS_CLASS = 'sidebar-plus-grouped-tabs'
 
 /** Set on `body` while Tabby's own transfers menu is to stay out of the way. */
 const HIDE_NATIVE_TRANSFERS_CLASS = 'sidebar-plus-hide-native-transfers'
@@ -19,10 +16,6 @@ const HIDE_NATIVE_TRANSFERS_CLASS = 'sidebar-plus-hide-native-transfers'
 @Injectable({ providedIn: 'root' })
 export class SidebarPlusMountService {
     private componentRef: ComponentRef<SidebarPlusTreeComponent>|null = null
-    /** The grouped tab strip that replaces `.tabs` while `groupTabsByFolder` is on. */
-    private tabsRef: ComponentRef<SidebarPlusGroupedTabsComponent>|null = null
-    /** Tabby re-creates `.tab-bar` on fullscreen changes; this puts the strip back. */
-    private tabBarObserver: MutationObserver|null = null
     /** The right-hand SFTP dock, only with `sftpPlacement: 'right'`. See syncDock(). */
     private dockRef: ComponentRef<SidebarPlusSftpDockComponent>|null = null
 
@@ -45,6 +38,7 @@ export class SidebarPlusMountService {
         private appRef: ApplicationRef,
         private environmentInjector: EnvironmentInjector,
         private app: AppService,
+        private groupedTabs: SidebarPlusGroupedTabsService,
         private config: ConfigService,
         private notifications: NotificationsService,
         private i18n: SidebarPlusI18nService,
@@ -56,7 +50,6 @@ export class SidebarPlusMountService {
             this.verifyHost()
             this.sync()
             this.config.changed$.subscribe(() => this.sync())
-            this.observeTabBar()
         })
     }
 
@@ -104,10 +97,7 @@ export class SidebarPlusMountService {
             this.unmount()
         }
         const sp = this.config.store.sidebarPlus
-        // The grouped strip replaces the native one in place. Vertical tabs
-        // (left/right) keep Tabby's own bar: grouping a column calls for a
-        // different layout pass, not a scaled-down version of this one.
-        this.syncGroupedTabs(enabled && (sp?.groupTabsByFolder ?? true))
+        this.groupedTabs.sync(enabled)
         const sftpOn = enabled && (sp?.showSftp ?? true) && hostSupports('sftp-panel')
         this.syncDock(sftpOn && this.sftpView.inDock)
         // The SFTP browsers outlive their host (sidebar or dock) so that a
@@ -229,71 +219,6 @@ export class SidebarPlusMountService {
         this.appRef.detachView(this.dockRef.hostView)
         this.dockRef.destroy()
         this.dockRef = null
-    }
-
-    /**
-     * Mounts or takes back the grouped tab strip.
-     *
-     * Placed right after `.tabs` (which the body class hides) so Tabby's own
-     * left/right toolbar buttons, transfers menu and window controls keep
-     * their places. Vertical tab layouts are left to Tabby.
-     */
-    private syncGroupedTabs (want: boolean): void {
-        const location = this.config.store.appearance?.tabsLocation
-        if (!want || location === 'left' || location === 'right') {
-            this.unmountGroupedTabs()
-            return
-        }
-        if (this.tabsRef) {
-            // The tab bar is recreated by Angular on frame/fullscreen changes;
-            // a detached node means this reference is stale.
-            if (this.rootNodeOf(this.tabsRef).isConnected) {
-                return
-            }
-            this.unmountGroupedTabs()
-        }
-
-        const tabBar = document.querySelector<HTMLElement>('.tab-bar')
-        const nativeTabs = tabBar?.querySelector<HTMLElement>(':scope > .tabs')
-        if (!tabBar || !nativeTabs) {
-            return
-        }
-
-        this.tabsRef = createComponent(SidebarPlusGroupedTabsComponent, {
-            environmentInjector: this.environmentInjector,
-        })
-        this.appRef.attachView(this.tabsRef.hostView)
-        nativeTabs.insertAdjacentElement('afterend', this.rootNodeOf(this.tabsRef))
-        document.body.classList.add(GROUPED_TABS_CLASS)
-    }
-
-    private unmountGroupedTabs (): void {
-        document.body.classList.remove(GROUPED_TABS_CLASS)
-        if (!this.tabsRef) {
-            return
-        }
-        this.rootNodeOf(this.tabsRef).remove()
-        this.appRef.detachView(this.tabsRef.hostView)
-        this.tabsRef.destroy()
-        this.tabsRef = null
-    }
-
-    /**
-     * Watches the tab bar's container for the re-creation Angular performs on
-     * fullscreen transitions. Without this, the strip's DOM node would vanish
-     * with the old bar and the body class would keep the native one hidden.
-     */
-    private observeTabBar (): void {
-        const content = document.querySelector('.content.main')
-        if (!content) {
-            return
-        }
-        this.tabBarObserver?.disconnect()
-        this.tabBarObserver = new MutationObserver(() => {
-            const enabled = !this.hostFatal && (this.config.store.sidebarPlus?.enabled ?? true)
-            this.syncGroupedTabs(enabled && (this.config.store.sidebarPlus?.groupTabsByFolder ?? true))
-        })
-        this.tabBarObserver.observe(content, { childList: true })
     }
 
     private rootNodeOf (ref: ComponentRef<unknown>): HTMLElement {

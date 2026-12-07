@@ -1,4 +1,4 @@
-//- 每个文件夹对应一个分组，未分组标签直接显示。
+//- 每个文件夹对应一个分组，无文件夹的标签归入 Ungrouped。
 .sp-tab-groups(
     cdkDropList,
     cdkDropListOrientation='horizontal',
@@ -12,7 +12,7 @@
         cdkDrag,
         cdkDragLockAxis='x',
         cdkDragBoundary='.sp-tab-groups',
-        [cdkDragDisabled]='group.id === ungroupedId || closingGroupIds.has(group.id)',
+        [cdkDragDisabled]='closingGroupIds.has(group.id)',
         [cdkDragData]='group.id',
         (cdkDragStarted)='onGroupDragStarted()',
         (cdkDragEnded)='onGroupDragEnded()',
@@ -23,7 +23,7 @@
         [style.--sp-group-foreground]='group.foreground'
     )
         .sp-tab-group-line(*ngIf='group.color && !group.collapsed', aria-hidden='true')
-        .sp-tab-group-label(*ngIf='group.id !== ungroupedId')
+        .sp-tab-group-label
             button.sp-tab-group-header(
                 type='button',
                 cdkDragHandle,
@@ -45,7 +45,8 @@
                 (keydown)='$event.stopPropagation()',
                 (click)='onGroupClose($event, group)'
             )
-                i.fas.fa-times(aria-hidden='true')
+                svg(viewBox='0 0 16 16', aria-hidden='true', focusable='false')
+                    path(d='M4 4l8 8M12 4l-8 8', fill='none', stroke='currentColor', stroke-width='1.8', stroke-linecap='round')
 
         .sp-tab-group-tabs(
             *ngIf='!group.collapsed',
@@ -88,30 +89,27 @@
                     .sp-progressbar(*ngIf='state.progress !== null', [style.width.%]='state.progress')
                     .sp-activity(*ngIf='state.activity')
                 .sp-index(*ngIf='!config.store.terminal.hideTabIndex') {{ indexOf(tab) + 1 }}
-                .sp-icon-slot(
-                    *ngIf='showProfileIcon(tab) || canCloseTab(tab)',
-                    [class.has-close]='canCloseTab(tab)'
-                )
+                .sp-icon-slot(*ngIf='showProfileIcon(tab)')
                     profile-icon(
-                        *ngIf='showProfileIcon(tab)',
                         [icon]='tab.icon',
                         [color]='tab.color ?? undefined'
                     )
-                    button.sp-close(
-                        *ngIf='canCloseTab(tab)',
-                        type='button',
-                        [attr.tabindex]='tab === app.activeTab ? 0 : -1',
-                        [attr.aria-label]="'Close tab' | translate",
-                        [title]="'Close tab' | translate",
-                        (mousedown)='$event.stopPropagation()',
-                        (dblclick)='$event.stopPropagation()',
-                        (keydown)='$event.stopPropagation()',
-                        (click)='onTabClose($event, tab)'
-                    )
-                        i.fas.fa-times(aria-hidden='true')
                 .sp-pin(*ngIf='tab.pinned')
                     i.fas.fa-thumbtack
                 .sp-name {{ tab.customTitle || tab.title }}
+                button.sp-close(
+                    *ngIf='canCloseTab(tab)',
+                    type='button',
+                    [attr.tabindex]='tab === app.activeTab ? 0 : -1',
+                    [attr.aria-label]="'Close tab' | translate",
+                    [title]="'Close tab' | translate",
+                    (mousedown)='$event.stopPropagation()',
+                    (dblclick)='$event.stopPropagation()',
+                    (keydown)='$event.stopPropagation()',
+                    (click)='onTabClose($event, tab)'
+                )
+                    svg(viewBox='0 0 16 16', aria-hidden='true', focusable='false')
+                        path(d='M4 4l8 8M12 4l-8 8', fill='none', stroke='currentColor', stroke-width='1.8', stroke-linecap='round')
 
 //- 完整标题悬浮卡片，固定定位以避开标签栏的滚动裁剪。
 .sp-tab-tooltip(

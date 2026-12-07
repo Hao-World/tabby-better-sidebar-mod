@@ -7,6 +7,13 @@ sidebar-plus-grouped-tabs {
     height: 100%;
     overflow: hidden;
     -webkit-app-region: no-drag;
+
+    // 全屏隐藏原生标签栏时，直接占据内容区的一行。
+    &.sp-fullscreen-tabs {
+        flex: 0 0 var(--tabs-height, 38px);
+        height: var(--tabs-height, 38px);
+        width: 100%;
+    }
 }
 
 .sp-tab-groups {
@@ -58,10 +65,12 @@ sidebar-plus-grouped-tabs {
     position: relative;
     display: inline-flex;
     align-items: center;
-    align-self: center;
+    gap: 4px;
+    align-self: flex-end;
     flex: none;
     height: 22px;
-    margin: 0 6px 2px 4px;
+    // 与 32px 标签内容区的中心对齐，计入标签顶部的 2px 边框。
+    margin: 0 6px 4px 4px;
     border-radius: 5px;
     background: var(--sp-group-color);
     color: var(--sp-group-foreground);
@@ -77,7 +86,7 @@ sidebar-plus-grouped-tabs {
     display: inline-flex;
     align-items: center;
     height: 100%;
-    padding: 0 26px 0 8px;
+    padding: 0 4px 0 8px;
     appearance: none;
     border: 0 !important;
     border-radius: inherit;
@@ -134,10 +143,11 @@ sidebar-plus-grouped-tabs {
     display: flex;
     align-items: center;
     flex: 0 0 auto;
+    gap: 8px;
     height: 32px;
-    min-width: 76px;
-    max-width: 224px;
-    padding: 0 10px;
+    min-width: 120px;
+    max-width: 256px;
+    padding: 0 8px 0 10px;
     overflow: hidden;
     border: 2px solid transparent;
     border-bottom: 0;
@@ -191,12 +201,14 @@ sidebar-plus-grouped-tabs {
     }
 
     .sp-activity {
-        left: 8px;
-        right: 8px;
-        bottom: 2px;
-        height: 2px;
-        border-radius: 1px;
-        background: var(--bs-body-color);
+        // 活动提示使用分组色圆点，避免白色底线干扰分组色线。
+        top: 4px;
+        left: 4px;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--sp-group-color);
+        pointer-events: none;
     }
 
     &.active .sp-activity {
@@ -205,7 +217,6 @@ sidebar-plus-grouped-tabs {
 
     .sp-index {
         flex: none;
-        padding: 0 4px;
         color: var(--bs-body-color);
         opacity: 0.4;
         font-size: 11px;
@@ -217,7 +228,6 @@ sidebar-plus-grouped-tabs {
         display: flex;
         align-items: center;
         flex: none;
-        margin: 0 4px 0 0;
         font-size: 11px;
         opacity: 0.8;
     }
@@ -229,6 +239,7 @@ sidebar-plus-grouped-tabs {
         white-space: nowrap;
         text-overflow: ellipsis;
         font-size: 12px;
+        line-height: 1;
     }
 }
 
@@ -254,28 +265,36 @@ sidebar-plus-grouped-tabs {
     outline-color: var(--theme-fg);
 }
 
-// 关闭按钮与图标复用同一个位置，悬停时替换显示且不改变标签宽度。
+// 图标独立占位，关闭按钮常驻右侧，悬停时保持布局稳定。
 .sp-icon-slot {
-    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
     flex: none;
     width: 16px;
     height: 16px;
-    margin: 0 8px 0 0;
 
     profile-icon {
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 13px;
+        width: 16px;
+        height: 16px;
+        font-size: 16px;
+        line-height: 1;
+
+        .icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
     }
 }
 
 .sp-tab .sp-close,
 .sp-tab-group-close {
-    position: absolute;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -290,12 +309,16 @@ sidebar-plus-grouped-tabs {
     box-shadow: none !important;
     background: transparent;
     color: inherit;
-    font-size: 10px;
     line-height: 1;
-    opacity: 0;
-    pointer-events: none;
     cursor: pointer;
-    transition: background 150ms ease-out, opacity 150ms ease-out;
+    transition: background 150ms ease-out;
+
+    svg {
+        display: block;
+        width: 14px;
+        height: 14px;
+        pointer-events: none;
+    }
 
     &:hover {
         background: color-mix(in srgb, var(--theme-fg) 16%, transparent);
@@ -307,22 +330,12 @@ sidebar-plus-grouped-tabs {
 }
 
 .sp-tab .sp-close {
-    inset: -2px;
+    width: 24px;
+    height: 24px;
 }
 
 .sp-tab-group-close {
-    top: 1px;
-    right: 2px;
-}
-
-.sp-tab:is(:hover, :focus-within) .sp-close,
-.sp-tab-group-label:is(:hover, :focus-within) .sp-tab-group-close {
-    opacity: 1;
-    pointer-events: auto;
-}
-
-.sp-tab:is(:hover, :focus-within) .sp-icon-slot.has-close profile-icon {
-    opacity: 0;
+    margin-right: 2px;
 }
 
 .sp-tab-group-close:disabled {

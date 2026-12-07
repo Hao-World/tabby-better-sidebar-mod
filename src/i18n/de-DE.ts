@@ -750,9 +750,9 @@ const de_DE: Record<string, string> = {
 
     // settingsTab.component.ts — grouped tab bar
     'Close group (all tabs)': 'Gruppe schließen (alle Tabs)',
-    'Group tabs by folder': 'Tabs nach Ordner gruppieren',
+    'Enable the plugin tab bar': 'Tab-Leiste des Plugins aktivieren',
     'Applies when tabs are at the top or bottom.': 'Gilt, wenn die Tabs oben oder unten stehen.',
-    'One collapsible, colored header per sidebar folder.': 'Ein einklappbarer, farbiger Kopf pro Ordner der Seitenleiste.',
+    'Enabled by default; turn off to restore the native Tabby tab bar.': 'Standardmäßig aktiviert; zum Wiederherstellen der nativen Tabby-Tableiste ausschalten.',
     'Allow dragging tabs between groups': 'Tabs zwischen Gruppen ziehen erlauben',
     'Off keeps a tab inside its own group.': 'Aus: ein Tab lässt sich nur innerhalb seiner Gruppe umsortieren.',
     'On: dropping a tab on another group changes its folder attribution.': 'Ein: ein Tab auf eine andere Gruppe zu ziehen ändert seine Ordnerzuordnung.',

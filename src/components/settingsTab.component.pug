@@ -78,7 +78,7 @@
               (ngModelChange)='setHideImportedSsh($event)'
             )
 
-      .feature-card
+      .feature-card([class.off]='!groupTabsByFolder')
         .form-line.block-switch
           .header
             .title {{ lblGroupTabs }} #[i.fas.fa-info-circle.info-hint([title]='lblGroupTabsHint')]
@@ -89,16 +89,16 @@
               (ngModelChange)='setGroupTabsByFolder($event)'
             )
 
-      .feature-card(*ngIf='groupTabsByFolder')
-        .form-line.block-switch
-          .header
-            .title {{ lblCrossGroupDrag }} #[i.fas.fa-info-circle.info-hint([title]='lblCrossGroupDragHint')]
-            .description {{ lblCrossGroupDragDesc }}
-          .control
-            toggle(
-              [ngModel]='groupTabsCrossGroupDrag',
-              (ngModelChange)='setGroupTabsCrossGroupDrag($event)'
-            )
+        .feature-card-body(*ngIf='groupTabsByFolder')
+          .form-line
+            .header
+              .title {{ lblCrossGroupDrag }} #[i.fas.fa-info-circle.info-hint([title]='lblCrossGroupDragHint')]
+              .description {{ lblCrossGroupDragDesc }}
+            .control
+              toggle(
+                [ngModel]='groupTabsCrossGroupDrag',
+                (ngModelChange)='setGroupTabsCrossGroupDrag($event)'
+              )
 
       .feature-card
         .form-line.block-switch

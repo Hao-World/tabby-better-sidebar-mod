@@ -979,13 +979,15 @@
         href='#'
     ) {{ 'Remove the color' | translate }}
     .color-picker-grid
-        a.color-picker-item(
+        button.color-picker-item(
             *ngFor='let c of workspaceColors',
+            type='button',
             [class.active]='contextMenuWorkspace.color === c.value',
             [style.background-color]='c.value',
             (click)='applyWorkspaceColor(c.value)',
             [title]='c.name',
-            href='#'
+            [attr.aria-label]='c.name',
+            [attr.aria-pressed]='contextMenuWorkspace.color === c.value'
         )
 
 .create-popup(
@@ -1003,13 +1005,15 @@
         href='#'
     ) {{ 'Remove the color' | translate }}
     .color-picker-grid
-        a.color-picker-item(
+        button.color-picker-item(
             *ngFor='let c of workspaceColors',
+            type='button',
             [class.active]='contextMenuGroup.color === c.value',
             [style.background-color]='c.value',
             (click)='applyGroupColor(c.value)',
             [title]='c.name',
-            href='#'
+            [attr.aria-label]='c.name',
+            [attr.aria-pressed]='contextMenuGroup.color === c.value'
         )
     .d-flex.align-items-center.gap-2.mt-2
         input.form-control.form-control-sm(

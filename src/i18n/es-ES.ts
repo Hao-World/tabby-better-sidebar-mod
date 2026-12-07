@@ -750,9 +750,9 @@ const es_ES: Record<string, string> = {
 
     // settingsTab.component.ts — grouped tab bar
     'Close group (all tabs)': 'Cerrar grupo (todas las pestañas)',
-    'Group tabs by folder': 'Agrupar pestañas por carpeta',
+    'Enable the plugin tab bar': 'Activar la barra de pestañas del complemento',
     'Applies when tabs are at the top or bottom.': 'Se aplica cuando las pestañas están arriba o abajo.',
-    'One collapsible, colored header per sidebar folder.': 'Una cabecera plegable y de color por carpeta de la barra lateral.',
+    'Enabled by default; turn off to restore the native Tabby tab bar.': 'Activada por defecto; desactívala para restaurar la barra de pestañas nativa de Tabby.',
     'Allow dragging tabs between groups': 'Permitir arrastrar pestañas entre grupos',
     'Off keeps a tab inside its own group.': 'Desactivado, una pestaña solo se reordena dentro de su grupo.',
     'On: dropping a tab on another group changes its folder attribution.': 'Activado, soltar una pestaña en otro grupo cambia su carpeta de origen.',

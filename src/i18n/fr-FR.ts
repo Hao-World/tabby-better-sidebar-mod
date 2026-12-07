@@ -779,9 +779,9 @@ const fr_FR: Record<string, string> = {
 
     // settingsTab.component.ts — grouped tab bar
     'Close group (all tabs)': 'Fermer le groupe (tous les onglets)',
-    'Group tabs by folder': 'Grouper les onglets par dossier',
+    'Enable the plugin tab bar': 'Activer la barre des onglets du plugin',
     'Applies when tabs are at the top or bottom.': 'S\'applique lorsque les onglets sont en haut ou en bas.',
-    'One collapsible, colored header per sidebar folder.': 'Un en-tête coloré et repliable par dossier de la barre latérale.',
+    'Enabled by default; turn off to restore the native Tabby tab bar.': 'Activée par défaut ; désactivez-la pour restaurer la barre des onglets native de Tabby.',
     'Allow dragging tabs between groups': 'Autoriser le déplacement d\'onglets entre groupes',
     'Off keeps a tab inside its own group.': 'Désactivé, un onglet ne peut être réordonné que dans son groupe.',
     'On: dropping a tab on another group changes its folder attribution.': 'Activé, déposer un onglet sur un autre groupe change son dossier d\'origine.',

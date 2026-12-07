@@ -749,9 +749,9 @@ const zh_CN: Record<string, string> = {
 
     // settingsTab.component.ts — grouped tab bar
     'Close group (all tabs)': '关闭分组（所有标签页）',
-    'Group tabs by folder': '标签栏按文件夹分组',
+    'Enable the plugin tab bar': '启用插件 Tab 栏',
     'Applies when tabs are at the top or bottom.': '仅在标签位于顶部或底部时生效。',
-    'One collapsible, colored header per sidebar folder.': '每个侧边栏文件夹一个可收起、带颜色的标题。',
+    'Enabled by default; turn off to restore the native Tabby tab bar.': '默认开启，关闭后恢复 Tabby 原生标签栏。',
     'Allow dragging tabs between groups': '允许把标签拖到其他分组',
     'Off keeps a tab inside its own group.': '关闭时标签只能在所属分组内排序。',
     'On: dropping a tab on another group changes its folder attribution.': '打开后，把标签拖到其他分组会改变它的文件夹归属。',

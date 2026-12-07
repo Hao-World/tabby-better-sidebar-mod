@@ -5186,14 +5186,13 @@ export class SidebarPlusTreeComponent implements OnInit, OnDestroy, AfterViewChe
         '#ffd500': 'Jaune',
     }
 
-    get workspaceColors (): { name: string, value: string }[] {
-        return TAB_COLORS
-            .filter(c => c.value !== null)
-            .map(c => ({
-                name: SidebarPlusTreeComponent.WORKSPACE_COLOR_NAMES[c.value as string] ?? c.name,
-                value: c.value as string,
-            }))
-    }
+    // 保持色块对象稳定，避免鼠标按下后的变更检测重建节点、丢失 click。
+    readonly workspaceColors: { name: string, value: string }[] = TAB_COLORS
+        .filter(c => c.value !== null)
+        .map(c => ({
+            name: SidebarPlusTreeComponent.WORKSPACE_COLOR_NAMES[c.value as string] ?? c.name,
+            value: c.value as string,
+        }))
 
     openWorkspaceColorPicker (): void {
         this.contextMenuMode = 'workspaceColor'

@@ -20,7 +20,7 @@ living *inside* the sidebar rather than in a separate docked panel.
 > This repository is a personal fork of [TooMuhtsh/tabby-better-sidebar](https://github.com/TooMuhtsh/tabby-better-sidebar), maintained by [Hao-World](https://github.com/Hao-World). It is **intended for personal use** and is not an official upstream release.
 >
 > - This fork adds a **folder-grouped tab bar** with Chrome/Termius-inspired styling; everything else is upstream functionality. See [Grouped tab bar](#-grouped-tab-bar-this-fork).
-> - The package is published to npm as `tabby-better-sidebar-mod` (1.1.2+). Install it from Tabby's **Settings → Plugins**, or follow the local installation steps below.
+> - The package is published to npm as `tabby-better-sidebar-mod` (current version: `1.1.3`). Install it from Tabby's **Settings → Plugins**, or follow the local installation steps below.
 > - **Do not enable it alongside the original `tabby-better-sidebar`**, as both register the same sidebar and commands.
 > - The upstream MIT license and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) are retained.
 
@@ -99,19 +99,27 @@ When Tabby's tabs are at the top or bottom, this fork replaces the native tab
 strip with one grouped by the sidebar folder each tab was opened from. With
 tabs on the left or right, Tabby's native vertical strip is kept.
 
-- Each folder gets a **collapsible colored chip** showing its full name and tab
-  count. Click it to expand or collapse its tabs.
+- Each folder gets a **collapsible colored chip** showing its full name. Click
+  it to expand or collapse its tabs.
+- Default OS terminals, Settings and other tabs without a folder appear in a
+  gray **Ungrouped** group, with the same collapse and close controls.
 - The **active tab is raised**, outlined in the folder color and connected to
   the group line, Chrome-style. Inactive tabs sit lower.
-- A colored line runs under each group, with a small gap and a thin separator
-  between adjacent groups, so group boundaries stay readable.
+- A colored line runs under each group, with a small gap between groups and
+  thin separators between inactive tabs.
 - The strip scrolls horizontally with the wheel or trackpad; the scrollbar is
   hidden to keep the full tab height.
-- **Long-hover a tab** to see its full title below the strip. On hover, the
-  close X replaces the tab icon in the same slot, so the tab never changes
-  width.
+- The **profile icon stays on the left** and the **close X stays visible on the
+  right**, with fixed spacing and truncated long titles. Group names and tab
+  titles share the same vertical alignment. Tabby's hidden-close-button and
+  pinned-tab settings are respected.
+- **Long-hover a tab** to see its full title below the strip. A small dot in
+  the group color marks activity in an inactive tab.
 - The **close button on a group chip** closes all tabs in that group, keeping
   Tabby's own close confirmation for each tab.
+- The grouped strip remains available in **macOS fullscreen**, even when the
+  native fullscreen tab bar is hidden. Entering and leaving fullscreen keeps
+  the same grouped view and its tab assignments.
 - Keyboard: <kbd>←</kbd>/<kbd>→</kbd>/<kbd>Home</kbd>/<kbd>End</kbd> move
   focus across group chips and tabs, <kbd>Enter</kbd>/<kbd>Space</kbd> activates
   the focused item, and <kbd>Ctrl</kbd>+<kbd>←</kbd>/<kbd>→</kbd> moves a tab
@@ -120,22 +128,23 @@ tabs on the left or right, Tabby's native vertical strip is kept.
 ### Folder colors
 
 Right-click a folder in the sidebar → **Manage → Change the color…**. Preset
-colors and a custom color picker are available; the folder icon and its tab
-group use the same color. Folders without a chosen color get a stable automatic
-color based on their position. The color is stored on Tabby's profile group,
-not in this plugin's own settings.
+colors respond directly to clicks, and a custom color picker is available. The
+folder icon and its tab group use the same color. Folders without a chosen
+color get a stable automatic color based on their position. The color is stored
+on Tabby's profile group, not in this plugin's own settings.
 
 ### Dragging
 
 - Drag a tab inside its group to reorder it. By default a tab cannot leave its
   group.
-- Enable **Settings → Better Sidebar → General → Allow dragging tabs between
-  groups** to drop a tab on another group; its folder attribution changes with
-  it.
+- Enable **Settings → Better Sidebar → General → Enable the plugin tab bar →
+  Allow dragging tabs between groups** to drop a tab on another group; its
+  assignment in the tab bar changes without moving the saved profile.
 - Drag a **group chip** to reorder whole groups. That order is remembered per
   machine and does not change the sidebar's own folder order.
-- The grouped strip is enabled by default and can be turned off with **Group
-  tabs by folder** in the same settings page.
+- The grouped strip is enabled by default. Turn off **Enable the plugin tab
+  bar** in the same settings page to restore native tabs immediately, keeping
+  open sessions. The switch uses the existing `groupTabsByFolder` setting.
 
 ## 🎨 Icons
 
@@ -287,6 +296,10 @@ Sidebar** if `tabby-better-vault` is also installed), split into *General*,
 *Features* and *Snippets*. On disk, the settings sit under `sidebarPlus` in
 Tabby's own `config.yaml`.
 
+Use **General → Enable the plugin tab bar** to switch Tab features on or off.
+It is enabled by default; turning it off restores the native Tabby tab bar
+immediately and keeps all open sessions.
+
 <details>
 <summary>Every setting, with its default</summary>
 
@@ -324,7 +337,7 @@ latency probe, no transfer tracking for a panel nobody is looking at.
 | `hideNativeTransfersMenu` | `true` | Hides Tabby's own transfers menu, which shows the same transfers |
 | `hideImportedSsh` | `false` | Hides the folder Tabby imports from `~/.ssh/config` from the tree and the search. Its servers stay in the recent profiles, the active sessions and Pinned |
 | `workspaceSelectorMode` | `tabs` | Workspace bar as tabs, or as a dropdown list |
-| `groupTabsByFolder` | `true` | Replaces the native top/bottom tab strip with the grouped one; vertical tab layouts keep Tabby's own strip |
+| `groupTabsByFolder` | `true` | Enables the plugin tab bar for top/bottom layouts. Off restores native tabs immediately and keeps open sessions; vertical layouts always use native tabs |
 | `groupTabsCrossGroupDrag` | `false` | Allows dropping a tab on another group, changing its folder attribution. Off, tabs only reorder inside their group |
 | `pingIntervalSeconds` | `0` | Latency probe interval; `0` disables it |
 | `sftpPlacement` | `sidebar` | Where the SFTP view lives: `sidebar`, in place of the profiles, or `right`, a column on the right of the window that the SFTP tab of the sidebar opens and closes. Its width is kept per machine |
