@@ -142,6 +142,12 @@ export class SidebarPlusSettingsTabComponent {
     get lblHideImportedSsh (): string { return this.i18n.t('Hide the .ssh/config folder') }
     get lblHideImportedSshHint (): string { return this.i18n.t('Those servers stay in the recent profiles, the active sessions and Pinned.') }
     get lblHideImportedSshDesc (): string { return this.i18n.t('The folder Tabby imports from ~/.ssh/config, in the tree and the search.') }
+    get lblGroupTabs (): string { return this.i18n.t('Group tabs by folder') }
+    get lblGroupTabsHint (): string { return this.i18n.t('Applies when tabs are at the top or bottom.') }
+    get lblGroupTabsDesc (): string { return this.i18n.t('One collapsible, colored header per sidebar folder.') }
+    get lblCrossGroupDrag (): string { return this.i18n.t('Allow dragging tabs between groups') }
+    get lblCrossGroupDragHint (): string { return this.i18n.t('Off keeps a tab inside its own group.') }
+    get lblCrossGroupDragDesc (): string { return this.i18n.t('On: dropping a tab on another group changes its folder attribution.') }
     get lblWrapNames (): string { return this.i18n.t('Wrap long names') }
     get lblWrapNamesHint (): string { return this.i18n.t('With two lines at most, the full name stays in the tooltip.') }
     get lblWrapOff (): string { return this.i18n.t('No, one line') }
@@ -513,6 +519,25 @@ export class SidebarPlusSettingsTabComponent {
     /** The tree rebuilds itself on `config.changed$`, nothing else to poke. */
     async setHideImportedSsh (value: boolean): Promise<void> {
         this.config.store.sidebarPlus.hideImportedSsh = value
+        await this.config.save()
+    }
+
+    get groupTabsByFolder (): boolean {
+        return this.config.store.sidebarPlus?.groupTabsByFolder ?? true
+    }
+
+    /** The mount service reconciles the tab bar on `config.changed$`. */
+    async setGroupTabsByFolder (value: boolean): Promise<void> {
+        this.config.store.sidebarPlus.groupTabsByFolder = value
+        await this.config.save()
+    }
+
+    get groupTabsCrossGroupDrag (): boolean {
+        return this.config.store.sidebarPlus?.groupTabsCrossGroupDrag ?? false
+    }
+
+    async setGroupTabsCrossGroupDrag (value: boolean): Promise<void> {
+        this.config.store.sidebarPlus.groupTabsCrossGroupDrag = value
         await this.config.save()
     }
 

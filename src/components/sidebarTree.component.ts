@@ -448,7 +448,8 @@ export class SidebarPlusTreeComponent implements OnInit, OnDestroy, AfterViewChe
     contextMenuY = 0
     contextMenuMode:
         'menu'|'createGroup'|'createProfile'|'confirmDeleteProfile'|'rename'|
-        'workspaceMenu'|'createWorkspace'|'renameWorkspace'|'confirmDeleteWorkspace'|'workspaceColor'
+        'workspaceMenu'|'createWorkspace'|'renameWorkspace'|'confirmDeleteWorkspace'|'workspaceColor'|
+        'groupColor'
         = 'menu'
     /** Set whenever a context menu/popup opens or switches mode — checked once in ngAfterViewChecked() to clamp it back on-screen after Angular renders it at its real size. */
     private menuPositionDirty = false
@@ -552,6 +553,10 @@ export class SidebarPlusTreeComponent implements OnInit, OnDestroy, AfterViewChe
 
     get isWorkspaceColorMode (): boolean {
         return this.contextMenuMode === 'workspaceColor'
+    }
+
+    get isGroupColorMode (): boolean {
+        return this.contextMenuMode === 'groupColor'
     }
 
     constructor (
@@ -5227,6 +5232,46 @@ export class SidebarPlusTreeComponent implements OnInit, OnDestroy, AfterViewChe
         this.config.store.sidebarPlus.workspaces = workspaces
         await this.config.save()
         this.closeContextMenu()
+    }
+
+    /**
+     * 文件夹颜色：分组标签栏用这个颜色区分不同文件夹。
+     * 与 workspaceColor 共用同一套色板，但写的是 Tabby 自己的 ProfileGroup.color。
+     */
+    openGroupColorPicker (): void {
+        this.contextMenuMode = 'groupColor'
+        this.menuPositionDirty = true
+    }
+
+    async applyGroupColor (color: string): Promise<void> {
+        const group = this.contextMenuGroup
+        if (!group) {
+            return
+        }
+        // 先给出即时反馈：关闭弹窗并更新树里的图标颜色，再落盘。
+        group.color = color
+        this.closeContextMenu()
+        // Minimal {id, color} only: writeProfileGroup() Object.assign()s the
+        // object onto the live config entry (piège #12).
+        await this.profilesService.writeProfileGroup({
+            id: group.id,
+            color,
+        } as PartialProfileGroup<ProfileGroup>)
+        await this.config.save()
+    }
+
+    async clearGroupColor (): Promise<void> {
+        const group = this.contextMenuGroup
+        if (!group) {
+            return
+        }
+        delete group.color
+        this.closeContextMenu()
+        const stored = this.config.store.groups?.find(g => g.id === group.id)
+        if (stored) {
+            delete stored.color
+        }
+        await this.config.save()
     }
 
     /**

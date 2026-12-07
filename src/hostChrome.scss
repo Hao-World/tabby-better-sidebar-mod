@@ -1,3 +1,9 @@
+// 分组标签栏挂载时，原生标签条让位给插件的 `sidebar-plus-grouped-tabs`。
+// 只隐藏 `.tabs`：左侧/右侧工具栏、传输菜单和窗口按钮仍在原来的位置。
+body.sidebar-plus-grouped-tabs .tab-bar > .tabs {
+    display: none !important;
+}
+
 // Styles that reach into Tabby's own chrome rather than into this plugin's
 // components. Kept apart from every component stylesheet on purpose: what
 // touches the host application should be readable in one place, and removable

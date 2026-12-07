@@ -1,7 +1,7 @@
 {
   "name": "tabby-better-sidebar-mod",
-  "version": "1.0.0",
-  "description": "Enhanced connection sidebar for Tabby: a contextual SFTP browser inside the sidebar itself, pinned favorites, live connection status, active sessions, workspaces, SSH tunnels, drag & drop (including dragging remote files out to the OS), a transfer manager, and a custom icon picker.",
+  "version": "1.1.0",
+  "description": "Enhanced connection sidebar for Tabby with a folder-grouped, color-coded tab bar (Chrome/Termius-inspired), plus SFTP browser, pinned favorites, live status, workspaces, SSH tunnels and more.",
   "keywords": [
     "tabby-plugin",
     "tabby",
@@ -31,7 +31,10 @@
     "notes",
     "transfer-manager",
     "connection-status",
-    "better-tabby"
+    "better-tabby",
+    "tab-groups",
+    "tab-bar",
+    "tab-management"
   ],
   "main": "dist/index.js",
   "typings": "dist/src/index.d.ts",

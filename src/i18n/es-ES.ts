@@ -748,6 +748,19 @@ const es_ES: Record<string, string> = {
 
     'Some changes may already be saved; check the destination.': 'Es posible que algunos cambios ya se hayan guardado; comprueba la carpeta de destino.',
 
+    // settingsTab.component.ts — grouped tab bar
+    'Close group (all tabs)': 'Cerrar grupo (todas las pestañas)',
+    'Group tabs by folder': 'Agrupar pestañas por carpeta',
+    'Applies when tabs are at the top or bottom.': 'Se aplica cuando las pestañas están arriba o abajo.',
+    'One collapsible, colored header per sidebar folder.': 'Una cabecera plegable y de color por carpeta de la barra lateral.',
+    'Allow dragging tabs between groups': 'Permitir arrastrar pestañas entre grupos',
+    'Off keeps a tab inside its own group.': 'Desactivado, una pestaña solo se reordena dentro de su grupo.',
+    'On: dropping a tab on another group changes its folder attribution.': 'Activado, soltar una pestaña en otro grupo cambia su carpeta de origen.',
+    // sidebarTree.component.ts — folder color menu
+    'Change the color...': 'Cambiar el color…',
+    'Folder color': 'Color de la carpeta',
+    'Custom color': 'Color personalizado',
+
 }
 
 export default es_ES
