@@ -20,7 +20,7 @@ living *inside* the sidebar rather than in a separate docked panel.
 > This repository is a personal fork of [TooMuhtsh/tabby-better-sidebar](https://github.com/TooMuhtsh/tabby-better-sidebar), maintained by [Hao-World](https://github.com/Hao-World). It is **intended for personal use** and is not an official upstream release.
 >
 > - This fork adds a **folder-grouped tab bar** with Chrome/Termius-inspired styling; everything else is upstream functionality. See [Grouped tab bar](#-grouped-tab-bar-this-fork).
-> - The package is published to npm as `tabby-better-sidebar-mod` (1.1.1+). Install it from Tabby's **Settings → Plugins**, or follow the local installation steps below.
+> - The package is published to npm as `tabby-better-sidebar-mod` (1.1.2+). Install it from Tabby's **Settings → Plugins**, or follow the local installation steps below.
 > - **Do not enable it alongside the original `tabby-better-sidebar`**, as both register the same sidebar and commands.
 > - The upstream MIT license and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) are retained.
 
@@ -246,7 +246,7 @@ settings tab. Any other locale falls back to English.
 
 The easiest way: open **Settings → Plugins** in Tabby, search for `better-sidebar-mod`, install it, then restart Tabby completely.
 
-> **npm:** the grouped tab bar ships from version `1.1.1`. Update the plugin if
+> **npm:** the grouped tab bar ships from version `1.1.2`. Update the plugin if
 > an older version is installed.
 
 Alternatively, build and install it locally:

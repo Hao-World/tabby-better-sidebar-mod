@@ -173,8 +173,8 @@ export class SidebarPlusTreeComponent implements OnInit, OnDestroy, AfterViewChe
     /** Shown in the footer bar next to the plugin name. */
     readonly pluginVersion = PLUGIN_VERSION
     /** Footer links. Constants rather than template literals: the template must not compute (piège #54). */
-    readonly repositoryUrl = 'https://github.com/TooMuhtsh/tabby-better-sidebar'
-    readonly authorUrl = 'https://github.com/TooMuhtsh?tab=repositories'
+    readonly repositoryUrl = 'https://github.com/Hao-World/tabby-better-sidebar-mod'
+    readonly authorUrl = 'https://github.com/Hao-World'
     profileGroups: PartialProfileGroup<ProfileGroup>[] = []
     /** What the template renders: `baseRootGroups`, narrowed to the open profiles while the "Actifs" tab is on — see setRootGroups(). */
     rootGroups: PartialProfileGroup<ProfileGroup>[] = []
