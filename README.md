@@ -19,8 +19,8 @@ living *inside* the sidebar rather than in a separate docked panel.
 >
 > This repository is a personal fork of [TooMuhtsh/tabby-better-sidebar](https://github.com/TooMuhtsh/tabby-better-sidebar), maintained by [Hao-World](https://github.com/Hao-World). It is **intended for personal use** and is not an official upstream release.
 >
-> - This fork adds a **folder-grouped tab bar** with Chrome/Termius-inspired styling; everything else is upstream functionality. See [Grouped tab bar](#-grouped-tab-bar-this-fork).
-> - The package is published to npm as `tabby-better-sidebar-mod` (current version: `1.1.3`). Install it from Tabby's **Settings → Plugins**, or follow the local installation steps below.
+> - This fork adds a **folder-grouped tab bar** with Chrome/Termius-inspired styling and buttons to collapse or expand the sidebar. See [Grouped tab bar](#-grouped-tab-bar-this-fork).
+> - The package is published to npm as `tabby-better-sidebar-mod` (current version: `1.1.5`). Install it from Tabby's **Settings → Plugins**, or follow the local installation steps below.
 > - **Do not enable it alongside the original `tabby-better-sidebar`**, as both register the same sidebar and commands.
 > - The upstream MIT license and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) are retained.
 
@@ -57,6 +57,12 @@ between the two repos, no shared code: just a small string contract
 
 ## ✨ The profile tree
 
+- **Collapse / expand the sidebar** from the toolbar button, or collapse it
+  with the chevron beside Profiles / SFTP. The toolbar button remains available
+  while the sidebar is hidden; the grouped tab bar provides the same control
+  when fullscreen hides the native toolbar. The existing **Alt+B** shortcut
+  also works. Visibility is remembered; collapsing preserves the sidebar's
+  width, filter and SFTP view.
 - **Pinned favourites**, for both profiles and folders
 - **Live connection status** per profile, with an optional latency indicator —
   a timed SFTP round trip on the session's own channel, not an ICMP ping, so it

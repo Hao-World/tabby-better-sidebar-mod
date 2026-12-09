@@ -3,6 +3,24 @@
 All notable changes to `tabby-better-sidebar-mod` are documented here, one
 entry per npm release. Older upstream entries are retained below.
 
+## 1.1.5 (2026-12-09)
+
+- **Fixed**: the sidebar toggle icon keeps its divider visible while collapsed
+  and animates the sidebar panel when toggled.
+- **Added**: collapse and restore the sidebar from the sidebar header, the
+  toolbar, or the grouped tab bar in fullscreen. The existing `Alt+B` shortcut
+  uses the same visibility state.
+- **Fixed**: translated the grouped tab bar's close-tab accessibility label in
+  the supported locales.
+
+## 1.1.4 (2026-12-09)
+
+- **Added**: collapse and restore the sidebar from the sidebar header, the
+  toolbar, or the grouped tab bar in fullscreen. The existing `Alt+B` shortcut
+  uses the same visibility state.
+- **Fixed**: translated the grouped tab bar's close-tab accessibility label in
+  the supported locales.
+
 ## 1.1.3 (2026-12-07)
 
 - **Fixed**: folder preset colors now respond reliably to clicks, using stable

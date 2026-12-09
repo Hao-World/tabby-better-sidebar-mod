@@ -8,11 +8,46 @@ sidebar-plus-grouped-tabs {
     overflow: hidden;
     -webkit-app-region: no-drag;
 
+    > .sp-sidebar-toggle {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 32px;
+        padding: 0;
+        border: 0;
+        background-color: var(--theme-bg-more-2);
+        color: inherit;
+        cursor: pointer;
+
+        > svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.9;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        &:hover {
+            background-color: var(--theme-secondary);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--theme-primary);
+            outline-offset: -2px;
+        }
+    }
+
     // 全屏隐藏原生标签栏时，直接占据内容区的一行。
     &.sp-fullscreen-tabs {
         flex: 0 0 var(--tabs-height, 38px);
         height: var(--tabs-height, 38px);
         width: 100%;
+
+        > .sp-sidebar-toggle {
+            display: inline-flex;
+        }
     }
 }
 

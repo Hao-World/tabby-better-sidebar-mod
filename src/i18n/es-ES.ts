@@ -749,6 +749,7 @@ const es_ES: Record<string, string> = {
     'Some changes may already be saved; check the destination.': 'Es posible que algunos cambios ya se hayan guardado; comprueba la carpeta de destino.',
 
     // settingsTab.component.ts — grouped tab bar
+    'Close tab': 'Cerrar pestaña',
     'Close group (all tabs)': 'Cerrar grupo (todas las pestañas)',
     'Enable the plugin tab bar': 'Activar la barra de pestañas del complemento',
     'Applies when tabs are at the top or bottom.': 'Se aplica cuando las pestañas están arriba o abajo.',

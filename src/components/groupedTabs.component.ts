@@ -24,6 +24,7 @@ import {
     TAB_COLORS,
     TabContextMenuItemProvider,
 } from 'tabby-core'
+import { SidebarPlusVisibilityService } from '../visibility.service'
 
 interface GroupedTabsView {
     id: string
@@ -94,6 +95,7 @@ export class SidebarPlusGroupedTabsComponent implements OnInit, OnDestroy {
     constructor (
         public app: AppService,
         public config: ConfigService,
+        public sidebarVisibility: SidebarPlusVisibilityService,
         private profilesService: ProfilesService,
         private platform: PlatformService,
         private cdr: ChangeDetectorRef,
@@ -106,6 +108,7 @@ export class SidebarPlusGroupedTabsComponent implements OnInit, OnDestroy {
     }
 
     ngOnInit (): void {
+        this.subscriptions.add(this.sidebarVisibility.changed.subscribe(() => this.cdr.markForCheck()))
         this.subscriptions.add(this.app.tabsChanged$.subscribe(() => this.scheduleRefresh()))
         // 选中状态变了不需要重建分组，但 OnPush 视图要重新检查。
         this.subscriptions.add(this.app.activeTabChange$.subscribe(tab => {

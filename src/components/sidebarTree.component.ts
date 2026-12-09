@@ -2316,8 +2316,12 @@ export class SidebarPlusTreeComponent implements OnInit, OnDestroy, AfterViewChe
         window.localStorage.sidebarPlusTreeWidth = this.panelWidth.toString()
     }
 
+    hideSidebar (): void {
+        this.visibility.setHidden(true)
+    }
+
     /**
-     * Hidden by the toggle hotkey — taken off the screen, not unmounted. The
+     * Hidden by the toggle button or hotkey — taken off the screen, not unmounted. The
      * attribute alone would lose to the tag's own `display: flex`, hence the
      * matching `[hidden]` rule in the stylesheet.
      */

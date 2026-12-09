@@ -778,6 +778,7 @@ const fr_FR: Record<string, string> = {
     'Some changes may already be saved; check the destination.': 'Certaines modifications peuvent déjà avoir été enregistrées ; vérifiez le dossier de destination.',
 
     // settingsTab.component.ts — grouped tab bar
+    'Close tab': "Fermer l'onglet",
     'Close group (all tabs)': 'Fermer le groupe (tous les onglets)',
     'Enable the plugin tab bar': 'Activer la barre des onglets du plugin',
     'Applies when tabs are at the top or bottom.': 'S\'applique lorsque les onglets sont en haut ou en bas.',

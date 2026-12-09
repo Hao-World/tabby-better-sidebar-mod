@@ -749,6 +749,7 @@ const de_DE: Record<string, string> = {
     'Some changes may already be saved; check the destination.': 'Einige Änderungen wurden möglicherweise bereits gespeichert; bitte den Zielordner prüfen.',
 
     // settingsTab.component.ts — grouped tab bar
+    'Close tab': 'Tab schließen',
     'Close group (all tabs)': 'Gruppe schließen (alle Tabs)',
     'Enable the plugin tab bar': 'Tab-Leiste des Plugins aktivieren',
     'Applies when tabs are at the top or bottom.': 'Gilt, wenn die Tabs oben oder unten stehen.',

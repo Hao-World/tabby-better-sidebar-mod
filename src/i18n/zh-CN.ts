@@ -748,6 +748,7 @@ const zh_CN: Record<string, string> = {
     'Some changes may already be saved; check the destination.': '部分更改可能已保存；请检查目标文件夹。',
 
     // settingsTab.component.ts — grouped tab bar
+    'Close tab': '关闭标签页',
     'Close group (all tabs)': '关闭分组（所有标签页）',
     'Enable the plugin tab bar': '启用插件 Tab 栏',
     'Applies when tabs are at the top or bottom.': '仅在标签位于顶部或底部时生效。',
